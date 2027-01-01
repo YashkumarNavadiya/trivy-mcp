@@ -137,6 +137,75 @@ TOOLS: list[dict[str, Any]] = [
                 "action"
             ]
         }
+    },
+    {
+        "name": "trivy_k8s",
+        "description": "Scan a Kubernetes cluster or context with Trivy (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "context": {
+                    "type": "string",
+                    "default": "cluster"
+                },
+                "severity": {
+                    "type": "string"
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            }
+        }
+    },
+    {
+        "name": "trivy_repo",
+        "description": "Scan a remote git repository URL with Trivy (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "repo_url": {
+                    "type": "string"
+                },
+                "severity": {
+                    "type": "string"
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "repo_url"
+            ]
+        }
+    },
+    {
+        "name": "trivy_license_scan",
+        "description": "Scan image or filesystem for software licenses (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "mode": {
+                    "type": "string",
+                    "enum": [
+                        "image",
+                        "fs"
+                    ]
+                },
+                "target": {
+                    "type": "string"
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "mode",
+                "target"
+            ]
+        }
     }
 ]
 
@@ -207,7 +276,7 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
     if method == "ping":
         return {"jsonrpc": "2.0", "id": req_id, "result": {}}
     if method == "initialize":
-        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "trivy-mcp", "version": "0.2.0"}}}
+        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "trivy-mcp", "version": "0.3.0"}}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
     if method == "tools/call":
