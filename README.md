@@ -11,3 +11,5 @@ pip install trivy-mcp
 trivy-mcp           # stdio (default)
 trivy-mcp --http    # Streamable HTTP on 127.0.0.1:8000/mcp
 ```
+
+<!-- mcp-name: io.github.YashkumarNavadiya/trivy-mcp -->
