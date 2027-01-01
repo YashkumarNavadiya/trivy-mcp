@@ -60,6 +60,83 @@ TOOLS: list[dict[str, Any]] = [
                 "target"
             ]
         }
+    },
+    {
+        "name": "trivy_sbom",
+        "description": "Generate CycloneDX or SPDX SBOM with Trivy (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "mode": {
+                    "type": "string",
+                    "enum": [
+                        "image",
+                        "fs"
+                    ]
+                },
+                "target": {
+                    "type": "string"
+                },
+                "format": {
+                    "type": "string",
+                    "enum": [
+                        "cyclonedx",
+                        "spdx-json"
+                    ],
+                    "default": "cyclonedx"
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "mode",
+                "target"
+            ]
+        }
+    },
+    {
+        "name": "trivy_secret_scan",
+        "description": "Scan filesystem path for leaked secrets and misconfigurations (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "path": {
+                    "type": "string"
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "path"
+            ]
+        }
+    },
+    {
+        "name": "trivy_db",
+        "description": "Download or inspect Trivy vulnerability database (supports dry_run)",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "download",
+                        "version"
+                    ]
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
     }
 ]
 
@@ -130,7 +207,7 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
     if method == "ping":
         return {"jsonrpc": "2.0", "id": req_id, "result": {}}
     if method == "initialize":
-        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "trivy-mcp", "version": "0.1.1"}}}
+        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "trivy-mcp", "version": "0.2.0"}}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
     if method == "tools/call":
