@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.YashkumarNavadiya/trivy-mcp",
+  "title": "trivy-mcp",
+  "description": "Token-efficient, zero-dependency MCP server for Trivy container, filesystem, IaC, and SBOM vulnerability scanning.",
+  "repository": {
+    "url": "https://github.com/YashkumarNavadiya/trivy-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "trivy-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TRIVY_MCP_ALLOWED_ROOTS",
+          "description": "Optional path-separated allowed root directories",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TRIVY_MCP_BIN",
+          "description": "Optional path override for trivy binary",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

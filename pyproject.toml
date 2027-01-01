@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trivy-mcp"
+version = "0.1.0"
+description = "Token-efficient, zero-dependency MCP server for Trivy container, filesystem, IaC, and SBOM vulnerability scanning."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Yashkumar Navadiya"}]
+keywords = ["trivy", "mcp", "security", "containers", "sbom", "devsecops"]
+dependencies = []
+
+[project.scripts]
+trivy-mcp = "trivy_mcp.server:main"
+
+[project.urls]
+Homepage = "https://mcprush.com/yashkumarnavadiya/trivy-mcp"
+Repository = "https://github.com/YashkumarNavadiya/trivy-mcp"
+Issues = "https://github.com/YashkumarNavadiya/trivy-mcp/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
